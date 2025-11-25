@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard - OrganShare</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo" onclick="window.location.href='index.html'">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="logo-text">OrganShare</span>
+                </div>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="hospital-dashboard.html" class="nav-link active">Dashboard</a>
+                    <a href="#" class="nav-link" id="notificationLink">
+                        <span>Notifications</span>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </a>
+                    <button onclick="hospitalLogout()" class="btn btn-primary">Logout</button>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hospital Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <!-- Hospital Info Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title"><span id="hospitalName">Hospital</span> Dashboard</h1>
+                    <p class="dashboard-subtitle">
+                        <span id="hospitalCity">City</span> | Registration: <span id="hospitalRegNo">--</span>
+                    </p>
+                </div>
+                <div class="dashboard-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M2 12h20M12 2a10 10 0 0 0 0 20 10 10 0 0 0 0-20z"></path>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="hospital-stats-grid">
+                <div class="stat-card-small">
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number-small" id="newDonorsCount">0</div>
+                        <div class="stat-label">New Donors</div>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number-small" id="pendingRequestsCount">0</div>
+                        <div class="stat-label">Pending Requests</div>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number-small" id="approvedRequestsCount">0</div>
+                        <div class="stat-label">Approved</div>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number-small" id="rejectedRequestsCount">0</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-button active" onclick="switchTab('donors')">New Donors</button>
+                    <button class="tab-button" onclick="switchTab('requests')">Organ Requests</button>
+                    <button class="tab-button" onclick="switchTab('logs')">Request Logs</button>
+                </div>
+
+                <!-- Donors Tab -->
+                <div id="donorsTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h3>New Donation Entries</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="refreshDonors()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="donorsList" class="list-container">
+                        <!-- Donors will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Requests Tab -->
+                <div id="requestsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Organ Requests from Recipients</h3>
+                        <button class="btn btn-secondary btn-sm" onclick="refreshRequests()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            </svg>
+                            Refresh
+                        </button>
+                    </div>
+                    <div id="requestsList" class="list-container">
+                        <!-- Requests will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Logs Tab -->
+                <div id="logsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Request Status Logs</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterLogs('all')">All</button>
+                            <button class="filter-btn" onclick="filterLogs('approved')">Approved</button>
+                            <button class="filter-btn" onclick="filterLogs('pending')">Pending</button>
+                            <button class="filter-btn" onclick="filterLogs('rejected')">Rejected</button>
+                        </div>
+                    </div>
+                    <div id="logsList" class="list-container">
+                        <!-- Logs will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Review Organ Request</h3>
+            <div id="requestDetails" class="request-details">
+                <!-- Request details will be populated by JavaScript -->
+            </div>
+            <div class="form-group">
+                <label class="form-label">Hospital Notes</label>
+                <textarea id="hospitalNotes" class="form-textarea" rows="3" placeholder="Add any notes or comments..."></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-success" onclick="approveRequest()">Approve</button>
+                <button class="btn btn-danger" onclick="rejectRequest()">Reject</button>
+                <button class="btn btn-outline" onclick="closeReviewModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="hospital-dashboard.js"></script>
+</body>
+</html>

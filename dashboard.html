@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - OrganShare</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo" onclick="window.location.href='index.html'">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="logo-text">OrganShare</span>
+                </div>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="hospitals.html" class="nav-link">Hospitals</a>
+                    <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                    <button onclick="logout()" class="btn btn-primary">Logout</button>
+                </div>
+
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <!-- User Info Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1 class="dashboard-title">Welcome, <span id="userName">User</span>!</h1>
+                    <p class="dashboard-subtitle">
+                        <span id="userCity">City</span> | Blood Group: <span id="userBloodGroup">--</span>
+                    </p>
+                </div>
+                <div class="dashboard-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="dashboard-grid">
+                <!-- Donor Card -->
+                <div class="dashboard-card">
+                    <div class="card-icon red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Become a Donor</h2>
+                    <p class="card-description">Register to donate organs and save lives</p>
+                    <div id="donorStatus">
+                        <button id="donorBtn" class="btn btn-primary">Register as Donor</button>
+                    </div>
+                </div>
+
+                <!-- Request Card -->
+                <div class="dashboard-card">
+                    <div class="card-icon blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="card-title">Request an Organ</h2>
+                    <p class="card-description">Submit a request if you need an organ transplant</p>
+                    <div id="requestStatus">
+                        <button id="requestBtn" class="btn btn-secondary">Submit Request</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Search -->
+            <div class="search-section">
+                <h2 class="search-title">Quick Search</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by city...">
+                    <button class="btn btn-primary search-btn" onclick="window.location.href='search.html'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donor Registration Modal -->
+    <div id="donorModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Donor Registration Form</h3>
+            <form id="donorForm">
+                <div class="form-group">
+                    <label class="form-label">Select Organs to Donate</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="organs" value="Heart"> Heart
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="organs" value="Kidney"> Kidney
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="organs" value="Liver"> Liver
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="organs" value="Lungs"> Lungs
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="organs" value="Pancreas"> Pancreas
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="organs" value="Corneas"> Corneas
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="emergencyContact" class="form-label">Emergency Contact</label>
+                    <input type="tel" id="emergencyContact" class="form-input" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="button" class="btn btn-outline" onclick="closeDonorModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Request Modal -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Organ Request Form</h3>
+            <form id="requestForm">
+                <div class="form-group">
+                    <label for="organNeeded" class="form-label">Organ Needed</label>
+                    <select id="organNeeded" class="form-select" required>
+                        <option value="">Select Organ</option>
+                        <option value="Heart">Heart</option>
+                        <option value="Kidney">Kidney</option>
+                        <option value="Liver">Liver</option>
+                        <option value="Lungs">Lungs</option>
+                        <option value="Pancreas">Pancreas</option>
+                        <option value="Corneas">Corneas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="urgency" class="form-label">Urgency Level</label>
+                    <select id="urgency" class="form-select" required>
+                        <option value="Critical">Critical</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="medicalDetails" class="form-label">Medical Details</label>
+                    <textarea id="medicalDetails" class="form-textarea" rows="3" required></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="btn btn-secondary">Submit Request</button>
+                    <button type="button" class="btn btn-outline" onclick="closeRequestModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
